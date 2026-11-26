@@ -17,10 +17,11 @@ npm run dev
 
 Then open http://localhost:3000.
 
-## Building
+## Building and deploying
 
 ```bash
-npm run build
+npm run build    # static export into ./out
+npm run deploy   # build, then upload ./out to Cloudflare
 ```
 
-The page is fully static (`ensureStatic = "navigation"` in `app/page.tsx`), so the build fails if a change would make it render per request.
+The site is a static export (`output: "export"` in `next.config.ts`), so the build fails if a change would need a server. It is deployed with the [`cf` CLI](https://developers.cloudflare.com/cf/) as an assets-only Cloudflare Worker named `jaakko-no`: https://jaakko-no.jaakko-ramo.workers.dev

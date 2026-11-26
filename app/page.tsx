@@ -7,10 +7,6 @@ import { SiteHeader } from "@/components/site-header";
 import { container } from "@/components/ui";
 import { profile } from "@/content/profile";
 
-// The whole page is prerendered at build time; the build fails if a later
-// change would make it render per request.
-export const ensureStatic = "navigation";
-
 export default function Home() {
   return (
     <>
